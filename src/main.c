@@ -4,27 +4,17 @@
 Entity *player;
 
 int main(void) {
-    int ch; Position start_pos = {10, 20};
-
-    initscr();
-    keypad(stdscr, TRUE);
-    noecho();
-    curs_set(0);
+    Position start_pos = {10, 20};
 
     player = createPlayer(start_pos);
-    mvaddch(player->p.y, player->p.x, player->ch);
-
-    while(ch = getch()){
-        if (ch == 'q'){
-            break;
-        }
-        handleInput(ch);
-        clear();
-        mvaddch(player->p.y, player->p.x, player->ch);
-        refresh();
+    if (player == NULL) {
+        return 1;
     }
 
-    endwin();
+    cursesSetup();
+    gameLoop();
+    closeGame();
+
     return 0;
 }
 
