@@ -10,6 +10,11 @@ typedef struct {
 } Position;
 
 typedef struct {
+    char ch;
+    bool walkable;
+} Tile;
+
+typedef struct {
     Position p;
     char ch;
 } Entity;
@@ -20,6 +25,9 @@ void handleInput(int input);
 void cursesSetup(void);
 void gameLoop(void);
 void closeGame(void);
+
+extern const int MAP_HEIGHT;
+extern const int MAP_WIDTH;
 
 extern Entity *player;  
 
