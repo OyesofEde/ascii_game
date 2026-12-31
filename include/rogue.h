@@ -14,8 +14,12 @@ typedef struct {
     char ch;
 } Entity;
 
+
 Entity *createPlayer(Position start_pos);
 void handleInput(int input);
+void cursesSetup(void);
+void gameLoop(void);
+void closeGame(void);
 
 extern Entity *player;  
 

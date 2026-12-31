@@ -21,3 +21,8 @@ void gameLoop(void){
         mvaddch(player->p.y, player->p.x, player->ch);
     }
 }
+
+void closeGame(void){
+    endwin();
+    free(player);
+}
