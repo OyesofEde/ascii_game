@@ -12,7 +12,7 @@ void gameLoop(void){
     mvaddch(player->p.y, player->p.x, player->ch);
 
     while(ch = getch()){
-        if(ch = 'q'){
+        if(ch == 'q'){
             break;
         }
         
