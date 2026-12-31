@@ -1,0 +1,50 @@
+#include <ncurses/ncurses.h>
+#include <rogue.h>
+
+int main(void) {
+    int ch; Position start_pos = {10, 20};
+
+    initscr();
+    noecho();
+    curs_set(0);
+
+    player = createPlayer(start_pos);
+    mvaddch(player->p.y, player->p.x, player->ch);
+
+    while(ch = getch())
+
+    endwin();
+}
+
+/*
+#include <conio.h>
+#include <stdio.h>
+
+int main(void) {
+    char password[32];
+    size_t length = 0;
+    int key;
+
+    printf("Password: ");
+    fflush(stdout);
+
+    while ((key = _getch()) != '\r' && length < sizeof(password) - 1) {
+        if (key == '\b') {
+            if (length > 0) {
+                length--;
+                printf("\b \b");
+                fflush(stdout);
+            }
+        } else if (key >= 32 && key <= 126) {
+            password[length++] = (char)key;
+            putchar('*');
+            fflush(stdout);
+        }
+    }
+
+    password[length] = '\0';
+    putchar('\n');
+
+    return 0;
+}
+*/
