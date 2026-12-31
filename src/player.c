@@ -2,10 +2,13 @@
 
 Entity *createPlayer(Position start_pos){
     Entity *newPlayer = calloc(1, sizeof(Entity));
+    if (newPlayer == NULL) {
+        return NULL;
+    }
 
     newPlayer->p.y = start_pos.y;
     newPlayer->p.x = start_pos.x;
-    newPlayer->ch = "@";
+    newPlayer->ch = '@';
 
     return newPlayer;
 

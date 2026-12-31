@@ -1,6 +1,8 @@
 #include <ncurses/ncurses.h>
 #include <rogue.h>
 
+Entity *player;
+
 int main(void) {
     int ch; Position start_pos = {10, 20};
 
@@ -11,9 +13,17 @@ int main(void) {
     player = createPlayer(start_pos);
     mvaddch(player->p.y, player->p.x, player->ch);
 
-    while(ch = getch())
+    while(ch = getch()){
+        if (ch == 'q'){
+            break;
+        }
+        handleInput(ch);
+        clear;
+        mvaddch(player->p.y, player->p.x, player->ch);
+    }
 
     endwin();
+    return 0;
 }
 
 /*
