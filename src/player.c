@@ -16,25 +16,20 @@ Entity *createPlayer(Position start_pos){
 
 void handleInput(int input)
 {
-  switch(input)
-  {
-    //move up
-    case 'k':
-      player->p.y--;
-      break;
-    //move down
-    case 'j':
-      player->p.y++;
-      break;
-    //move left
-    case 'h':
-      player->p.x--;
-      break;
-    //move right
-    case 'l':
-      player->p.x++;
-      break;
+  switch (input) {
+    case KEY_UP:
+        player->p.y--;
+        break;
+    case KEY_DOWN:
+        player->p.y++;
+        break;
+    case KEY_LEFT:
+        player->p.x--;
+        break;
+    case KEY_RIGHT:
+        player->p.x++;
+        break;
     default:
-      break;
+        break;
   }
 }

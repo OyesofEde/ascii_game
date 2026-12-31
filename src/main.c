@@ -7,6 +7,7 @@ int main(void) {
     int ch; Position start_pos = {10, 20};
 
     initscr();
+    keypad(stdscr, TRUE);
     noecho();
     curs_set(0);
 
@@ -18,8 +19,9 @@ int main(void) {
             break;
         }
         handleInput(ch);
-        clear;
+        clear();
         mvaddch(player->p.y, player->p.x, player->ch);
+        refresh();
     }
 
     endwin();
